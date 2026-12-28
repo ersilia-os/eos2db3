@@ -1,0 +1,36 @@
+{
+  "eos_id": "eos2db3",
+  "slug": "chemical-space-projections-chemdiv",
+  "task": "Representation",
+  "subtask": "Projection",
+  "status": "pointers_only",
+  "caveat": "The projections were fitted on 100,000 compounds of a commercial ChemDiv set. Coordinates show where a molecule falls relative to that set, not a property, and can't be compared with projections fitted on another library. ChemDiv's terms apply to the structures.",
+  "licence_note": "The structures come from ChemDiv's commercial catalogue. The GPL-3.0 licence of the model repository does not cover them.",
+  "label_origin": "none",
+  "negatives": "none",
+  "training_subset": "none",
+  "data_match": "none",
+  "libraries": [
+    {
+      "name": "chemdiv-preplated-100k",
+      "status": "pointer",
+      "dataset_role": "reference-set",
+      "dataset": "ChemDiv 100k Diverse Compounds Pre-Plated Set (Preplated-set-100K.sdf), used as chemdiv_100k_generalistic.csv; download date not recorded",
+      "n_compounds": 100000,
+      "reason_code": "commercial",
+      "reason": "Commercial ChemDiv catalogue, so it is linked and not stored in this record. The file is small (100,000 rows, 8.5 MB).",
+      "dataset_url": "https://www.chemdiv.com/catalog/preplated-libraries/100-000-diverse-compounds-pre-plated-set/",
+      "data_license": "LicenseRef-Proprietary-ChemDiv",
+      "data_license_source": "https://www.chemdiv.com/catalog/diversity-libraries/representative-diversity-libraries-out-of-1-6m-stock/",
+      "data_license_basis": "database-terms",
+      "evidence": "model/framework/fit/00_fit.py and fit/data/chemdiv_100k_generalistic.csv (100,000 rows, sha256 f8d89afb); the first 2,000 rows, embedded with eosce 0.2.0 and projected with the shipped PCA, reproduce the first 2,000 rows of the training matrix inside umap.joblib. Origin: scripts/00_parse_manually_curated_data.py in github.com/ersilia-os/sars-cov-2-chemspace builds this CSV from Preplated-set-100K.sdf, and the ChemDiv page offers Preplated-set-100K.zip",
+      "confidence": "high",
+      "note": "All 100,000 molecules were turned into Ersilia compound embeddings (1,024 values, eos2gw4, which has its own record) and used to fit the PCA, the UMAP and t-SNE on its 100 components, and the scalers. New molecules are placed on these fixed projections. The SMILES were rewritten with RDKit from ChemDiv's file. The model page and the October record name another ChemDiv product, the Representative Diversity Libraries."
+    }
+  ],
+  "migration": {
+    "from": "October 2026 collection record (README and provenance.csv)",
+    "collected": "October 2026",
+    "converted": "2026-12-24"
+  }
+}
